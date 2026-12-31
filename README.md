@@ -1,4 +1,4 @@
-# Material Symbol Picker
+# ngx-material-symbol-picker
 
 A compact, searchable [Material Symbols](https://fonts.google.com/icons) field for Angular forms.
 It is the height of a normal input (40px); results open in a small popup. The value is the symbol
@@ -10,31 +10,31 @@ name as a string (for example `pool`), ready to store in a database.
 - The popup is not clipped by dialogs or scroll areas
 - Needs only Angular; the icon list loads (about 16 kB) when a picker is first opened
 
-## Add it to your app
+## Install
 
-1. Copy `projects/material-symbol-picker/src/lib` into your app, for example to
-   `src/app/shared/material-symbol-picker`. You can leave out the `.spec.ts` file.
+```sh
+npm install ngx-material-symbol-picker
+```
 
-   Or install it as a package: run `npm install && npm run build && npm pack ./dist/material-symbol-picker`
-   here, then `npm install <path to the .tgz>` in your app.
+Works with Angular 21 and later.
 
-2. Load the font in `index.html`, if the app does not already:
+Load the font in `index.html`, if the app does not already:
 
-   ```html
-   <link
-     rel="stylesheet"
-     href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=block"
-   />
-   ```
+```html
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=block"
+/>
+```
 
-   The picker needs the complete font, so do not add an `icon_names` filter to this link.
-
-Works with Angular 21 and later. Built on 21, and tested as an installed package in Angular 21 and 22
-apps.
+The picker needs the complete font, so do not add an `icon_names` filter to this link.
 
 ## Use it
 
 ```ts
+import { MaterialSymbolPicker } from 'ngx-material-symbol-picker';
+
+// in the component
 imports: [ReactiveFormsModule, MaterialSymbolPicker];
 
 amenity = this.fb.group({
@@ -68,7 +68,8 @@ On the API side, allow only `^[a-z0-9_]+$`. The longest current name is 43 chara
 Theme it with `--msp-primary`, `--msp-surface`, `--msp-text`, `--msp-muted`, `--msp-border`,
 `--msp-error`, `--msp-radius` and `--msp-height`. Angular Material theme colours apply automatically.
 
-Add your own search words in `symbol-keywords.ts`.
+The suggestions default to common hotel amenities. Pass your own list, or `[suggestions]="[]"` for
+plain alphabetical order.
 
 ## Development
 
@@ -80,4 +81,19 @@ npm run build         # library, in dist/material-symbol-picker
 npm run update-icons  # refresh the list; run `npm i -D material-symbols@latest` first
 ```
 
-Icon names come from Google's Material Symbols (Apache License 2.0).
+Search words live in `symbol-keywords.ts`.
+
+### Publish
+
+Raise `version` in `projects/material-symbol-picker/package.json`, then:
+
+```sh
+npm test
+npm run build
+cd dist/material-symbol-picker
+npm publish
+```
+
+## License
+
+MIT. Icon names come from Google's Material Symbols (Apache License 2.0).

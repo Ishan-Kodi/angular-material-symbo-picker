@@ -7,7 +7,7 @@
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
     "paths": {
-      "material-symbol-picker": ["./projects/material-symbol-picker/src/public-api.ts"]
+      "ngx-material-symbol-picker": ["./projects/material-symbol-picker/src/public-api.ts"]
     },
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,

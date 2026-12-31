@@ -1,6 +1,27 @@
 {
-  "name": "material-symbol-picker",
-  "version": "1.1.0",
+  "name": "ngx-material-symbol-picker",
+  "version": "1.0.0",
+  "description": "Compact, searchable Material Symbols icon picker for Angular forms",
+  "keywords": [
+    "angular",
+    "material-symbols",
+    "material-icons",
+    "icon-picker",
+    "icon",
+    "picker",
+    "forms",
+    "form-control"
+  ],
+  "author": "Ishan-Kodi",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ishan-Kodi/angular-material-symbo-picker.git"
+  },
+  "homepage": "https://github.com/Ishan-Kodi/angular-material-symbo-picker#readme",
+  "bugs": {
+    "url": "https://github.com/Ishan-Kodi/angular-material-symbo-picker/issues"
+  },
   "peerDependencies": {
     "@angular/common": ">=21.0.0",
     "@angular/core": ">=21.0.0",

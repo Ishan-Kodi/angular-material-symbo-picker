@@ -1,7 +1,7 @@
 import { JsonPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { MaterialSymbolPicker } from 'material-symbol-picker';
+import { MaterialSymbolPicker } from 'ngx-material-symbol-picker';
 
 @Component({
   selector: 'app-root',
