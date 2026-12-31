@@ -29,8 +29,8 @@ name as a string (for example `pool`), ready to store in a database.
 
    The picker needs the complete font, so do not add an `icon_names` filter to this link.
 
-Built and tested with Angular 22. The package requires 22.3 or later. The source uses signal inputs
-and default-standalone components, so copying it should suit Angular 19+, but that is untested.
+Works with Angular 21 and later. Built on 21, and tested as an installed package in Angular 21 and 22
+apps.
 
 ## Use it
 

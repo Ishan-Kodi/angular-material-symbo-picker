@@ -75,7 +75,9 @@ export class MaterialSymbolPicker implements ControlValueAccessor {
     return query ? searchSymbols(names, query) : [...new Set([...this.suggestions(), ...names])];
   });
   protected readonly visible = computed(() => this.results().slice(0, this.limit()));
-  protected readonly activeName = computed(() => this.results()[this.activeIndex()]);
+  protected readonly activeName = computed<string | undefined>(
+    () => this.results()[this.activeIndex()],
+  );
 
   private readonly field = viewChild.required<ElementRef<HTMLElement>>('field');
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');

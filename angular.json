@@ -9,19 +9,17 @@
     "material-symbol-picker": {
       "projectType": "library",
       "root": "projects/material-symbol-picker",
-      "sourceRoot": "projects/material-symbol-picker",
+      "sourceRoot": "projects/material-symbol-picker/src",
       "prefix": "msp",
       "architect": {
         "build": {
-          "builder": "@angular/build:library",
-          "options": {
-            "tsConfig": "projects/material-symbol-picker/tsconfig.lib.json"
-          },
+          "builder": "@angular/build:ng-packagr",
           "configurations": {
-            "production": {},
+            "production": {
+              "tsConfig": "projects/material-symbol-picker/tsconfig.lib.prod.json"
+            },
             "development": {
-              "compilationMode": "full",
-              "declarationMap": true
+              "tsConfig": "projects/material-symbol-picker/tsconfig.lib.json"
             }
           },
           "defaultConfiguration": "production"
