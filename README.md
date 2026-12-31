@@ -83,10 +83,15 @@ npm run update-icons  # refresh the list; run `npm i -D material-symbols@latest`
 
 Search words live in `symbol-keywords.ts`.
 
+### Contribute
+
+Changes reach `main` through a pull request with at least one approval. Each pull request runs the
+tests and builds.
+
 ### Publish
 
-Raise `version` in `projects/material-symbol-picker/package.json` and push to `main`. The
-[publish workflow](.github/workflows/publish.yml) tests, builds and publishes it to npm.
+Raise `version` in `projects/material-symbol-picker/package.json` in a pull request. When it is
+merged, the [publish workflow](.github/workflows/publish.yml) tests, builds and publishes it to npm.
 
 ## License
 
