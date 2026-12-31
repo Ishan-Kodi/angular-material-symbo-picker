@@ -1,6 +1,6 @@
 {
   "name": "ngx-material-symbol-picker",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Compact, searchable Material Symbols icon picker for Angular forms",
   "keywords": [
     "angular",

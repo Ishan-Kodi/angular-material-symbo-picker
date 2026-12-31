@@ -37,10 +37,6 @@ let nextId = 0;
       multi: true,
     },
   ],
-  host: {
-    '(window:resize)': 'place()',
-    '(document:scroll.capture)': 'place()',
-  },
 })
 export class MaterialSymbolPicker implements ControlValueAccessor {
   /** Selected symbol name. Works with `[(value)]` as well as Angular forms. */
@@ -88,11 +84,20 @@ export class MaterialSymbolPicker implements ControlValueAccessor {
 
   constructor() {
     // The popover top layer keeps the panel from being clipped by dialogs and scroll areas.
-    effect(() => {
+    effect((onCleanup) => {
       const panel = this.panel()?.nativeElement;
       if (!panel) return;
       panel.showPopover?.();
       this.place();
+
+      // Scroll events do not bubble, so capture is needed to follow any scrolling ancestor.
+      const place = () => this.place();
+      document.addEventListener('scroll', place, { capture: true, passive: true });
+      window.addEventListener('resize', place);
+      onCleanup(() => {
+        document.removeEventListener('scroll', place, { capture: true });
+        window.removeEventListener('resize', place);
+      });
     });
   }
 
@@ -192,7 +197,7 @@ export class MaterialSymbolPicker implements ControlValueAccessor {
     if (nearEnd && this.limit() < this.results().length) this.limit.update((n) => n + PAGE_SIZE);
   }
 
-  protected place(): void {
+  private place(): void {
     const panel = this.panel()?.nativeElement;
     if (!panel) return;
     const field = this.field().nativeElement.getBoundingClientRect();

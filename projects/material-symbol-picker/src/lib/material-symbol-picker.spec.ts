@@ -120,4 +120,22 @@ describe('MaterialSymbolPicker', () => {
     await settle();
     expect(options()).toEqual([]);
   });
+
+  it('follows the field when the page or a container scrolls', async () => {
+    const field = fixture.nativeElement.querySelector('.field') as HTMLElement;
+    let bottom = 100;
+    field.getBoundingClientRect = () => new DOMRect(10, bottom - 40, 300, 40);
+    box.click();
+    await settle();
+    const panel = fixture.nativeElement.querySelector('.panel') as HTMLElement;
+    expect(panel.style.top).toBe('104px');
+
+    bottom = 60;
+    document.dispatchEvent(new Event('scroll'));
+    expect(panel.style.top).toBe('64px');
+
+    bottom = 80;
+    fixture.nativeElement.dispatchEvent(new Event('scroll'));
+    expect(panel.style.top).toBe('84px');
+  });
 });
