@@ -1,0 +1,89 @@
+<div #field class="field" [class.open]="open()" [class.disabled]="isDisabled()">
+  <span
+    class="symbol"
+    [class]="fontClass()"
+    [class.empty]="!value()"
+    aria-hidden="true"
+    translate="no"
+    >{{ value() || 'search' }}</span
+  >
+  <input
+    #box
+    type="text"
+    role="combobox"
+    autocomplete="off"
+    autocapitalize="none"
+    spellcheck="false"
+    aria-autocomplete="list"
+    aria-haspopup="listbox"
+    [id]="inputId()"
+    [value]="text()"
+    [placeholder]="placeholder()"
+    [disabled]="isDisabled()"
+    [attr.aria-label]="ariaLabel()"
+    [attr.aria-expanded]="open()"
+    [attr.aria-controls]="open() ? inputId() + '-list' : null"
+    [attr.aria-activedescendant]="open() && activeName() ? inputId() + '-' + activeIndex() : null"
+    (click)="show(); typed() === null && box.select()"
+    (input)="onInput(box.value)"
+    (keydown)="onKeydown($event)"
+    (blur)="onBlur()"
+  />
+  @if (value() && !isDisabled()) {
+    <button
+      type="button"
+      class="clear"
+      aria-label="Clear icon"
+      (mousedown)="$event.preventDefault()"
+      (click)="clear(); box.focus()"
+    >
+      <span class="symbol" [class]="fontClass()" aria-hidden="true" translate="no">close</span>
+    </button>
+  }
+</div>
+
+@if (open()) {
+  <!-- preventDefault keeps focus, and so the open panel, on the search box -->
+  <div #panel class="panel" popover="manual" (mousedown)="$event.preventDefault()">
+    <div
+      #grid
+      class="grid"
+      role="listbox"
+      [id]="inputId() + '-list'"
+      [attr.aria-label]="ariaLabel()"
+      (scroll)="onGridScroll(grid)"
+    >
+      @for (name of visible(); track name; let i = $index) {
+        <button
+          type="button"
+          class="option"
+          role="option"
+          tabindex="-1"
+          [id]="inputId() + '-' + i"
+          [class.active]="i === activeIndex()"
+          [attr.aria-selected]="name === value()"
+          [attr.aria-label]="name"
+          [title]="name"
+          (mouseenter)="activeIndex.set(i)"
+          (click)="pick(name)"
+        >
+          <span class="symbol" [class]="fontClass()" aria-hidden="true" translate="no">{{
+            name
+          }}</span>
+        </button>
+      }
+    </div>
+    <div class="status" role="status">
+      @if (loadFailed()) {
+        Could not load icons. Close and try again.
+      } @else if (loading()) {
+        Loading icons…
+      } @else if (!results().length) {
+        No icons match “{{ typed() }}”
+      } @else {
+        <span class="name">{{ activeName() ?? 'Type to search' }}</span>
+        <span>{{ results().length }}</span>
+      }
+    </div>
+  </div>
+}

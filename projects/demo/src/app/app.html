@@ -1,0 +1,21 @@
+<form [formGroup]="form">
+  <h1>Add hotel</h1>
+
+  <label for="hotel">Hotel name</label>
+  <input id="hotel" type="text" formControlName="name" />
+
+  <h2>Amenities</h2>
+  <div formArrayName="amenities">
+    @for (row of form.controls.amenities.controls; track row; let i = $index) {
+      <div class="row" [formGroupName]="i">
+        <input type="text" formControlName="name" placeholder="Amenity" aria-label="Amenity name" />
+        <msp-symbol-picker formControlName="icon" />
+        <button type="button" (click)="form.controls.amenities.removeAt(i)">Remove</button>
+      </div>
+    }
+  </div>
+  <button type="button" (click)="add()">Add amenity</button>
+
+  <h2>Form value</h2>
+  <pre>{{ form.value | json }}</pre>
+</form>

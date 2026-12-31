@@ -1,0 +1,9 @@
+@import 'material-symbols/outlined.css';
+
+body {
+  margin: 0;
+  color: #1c1e21;
+  font:
+    14px/1.5 system-ui,
+    sans-serif;
+}
