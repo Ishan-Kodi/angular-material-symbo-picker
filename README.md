@@ -85,14 +85,8 @@ Search words live in `symbol-keywords.ts`.
 
 ### Publish
 
-Raise `version` in `projects/material-symbol-picker/package.json`, then:
-
-```sh
-npm test
-npm run build
-cd dist/material-symbol-picker
-npm publish
-```
+Raise `version` in `projects/material-symbol-picker/package.json` and push to `main`. The
+[publish workflow](.github/workflows/publish.yml) tests, builds and publishes it to npm.
 
 ## License
 

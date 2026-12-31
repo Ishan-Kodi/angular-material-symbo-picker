@@ -1,0 +1,54 @@
+# Publishes to npm when the version in the library's package.json changes on main.
+# Uses npm trusted publishing (OIDC), so there is no npm token to store.
+# npm checks this file's name and the repository name: update the trusted publisher
+# on npmjs.com if either changes.
+name: Publish to npm
+
+on:
+  push:
+    branches: [main]
+    paths: [projects/material-symbol-picker/package.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - name: Check whether this version is already on npm
+        id: version
+        working-directory: projects/material-symbol-picker
+        run: |
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          status=$(curl -sS -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/$name/$version")
+          case "$status" in
+            200) echo "$name@$version is already published, nothing to do."; echo "new=false" >> "$GITHUB_OUTPUT" ;;
+            404) echo "Publishing $name@$version"; echo "new=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::npm registry returned HTTP $status"; exit 1 ;;
+          esac
+
+      - if: steps.version.outputs.new == 'true'
+        run: npm ci
+      - if: steps.version.outputs.new == 'true'
+        run: npm test
+      - if: steps.version.outputs.new == 'true'
+        run: npm run build
+      - if: steps.version.outputs.new == 'true'
+        run: npm publish ./dist/material-symbol-picker
